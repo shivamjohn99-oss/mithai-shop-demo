@@ -1,5 +1,9 @@
 // Everything a shop can change lives in this file: name, phone, UPI ID and the menu.
 // Demo data: the names, prices and details below are samples, not the shops' real ones.
+// Online database. Leave both empty for demo mode (everything stays in the browser).
+// Only the project URL and the anon public key go here. Never the service_role key or the database password.
+window.SUPABASE = { url: '', anonKey: '' };
+
 window.SHOPS = {
   madhur: {
     name: { hi: 'मधुर स्वीट्स', en: 'Madhur Sweets' },

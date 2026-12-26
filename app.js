@@ -20,7 +20,7 @@
       slots: ['सुबह 9 से 12', 'दोपहर 12 से 4', 'शाम 4 से 8'], how: 'कैसे लेंगे', pickup: 'दुकान से लेंगे', delivery: 'घर पर मँगाएँगे',
       address: 'पूरा पता', note: 'कुछ कहना है? (ज़रूरी नहीं)', notePlace: 'जैसे: डिब्बों पर नाम लिखना है',
       confirm: 'व्हाट्सऐप पर ऑर्डर करें', waShort: 'व्हाट्सऐप', needName: 'अपना नाम लिखें।', needPhone: '10 अंकों का मोबाइल नंबर लिखें।',
-      needDate: 'आज या आगे की तारीख चुनें।', needAddress: 'डिलीवरी के लिए पता लिखें।', saveError: 'ऑर्डर नहीं गया। फिर कोशिश करें।',
+      needDate: 'आज या आगे की तारीख चुनें।', needAddress: 'डिलीवरी के लिए पता लिखें।', saveError: 'ऑर्डर दुकान के खाते में दर्ज नहीं हुआ। व्हाट्सऐप से भेज दें, या फिर कोशिश करें।',
       done: 'ऑर्डर मिल गया', doneInfo: 'धन्यवाद। व्हाट्सऐप खुल गया होगा, वहाँ "भेजें" दबाएँ। अगर नहीं खुला तो नीचे का हरा बटन दबाएँ।',
       send: 'व्हाट्सऐप फिर से खोलें', msgTitle: 'नया ऑर्डर', noteWord: 'नोट', chat: 'व्हाट्सऐप पर पूछें',
       doneDemo: 'नमूना: असली वेबसाइट में यह ऑर्डर तुरंत दुकानदार के फ़ोन पर दिखता है।',
@@ -40,7 +40,7 @@
       slots: ['Morning 9 to 12', 'Afternoon 12 to 4', 'Evening 4 to 8'], how: 'How will you get it', pickup: 'Collect from shop', delivery: 'Deliver to home',
       address: 'Full address', note: 'Anything to add? (optional)', notePlace: 'Example: write names on the boxes',
       confirm: 'Order on WhatsApp', waShort: 'WhatsApp', needName: 'Enter your name.', needPhone: 'Enter a 10-digit mobile number.',
-      needDate: 'Choose today or a later date.', needAddress: 'Enter an address for delivery.', saveError: 'The order did not go through. Try again.',
+      needDate: 'Choose today or a later date.', needAddress: 'Enter an address for delivery.', saveError: 'The order was not recorded with the shop. Send it on WhatsApp, or try again.',
       done: 'Order received', doneInfo: 'Thank you. WhatsApp should have opened; press Send there. If it did not open, press the green button below.',
       send: 'Open WhatsApp again', msgTitle: 'New order', noteWord: 'Note', chat: 'Ask on WhatsApp',
       doneDemo: 'Sample: on the real website this order shows on the shop owner\u2019s phone at once.',
@@ -51,9 +51,12 @@
   };
 
   const state = { lang: store.get('lang', 'hi'), cat: 'all', cart: store.get('cart', {}), view: 'home', how: 'pickup', order: null };
-  const changes = store.get('menu', {}); // the owner's price and sold-out changes
-  const menu = window.MENU.map((m) => ({ ...m, price: changes[m.id]?.price || m.price, out: !!changes[m.id]?.out }));
-  for (const id of Object.keys(state.cart)) if (!menu.some((m) => m.id === id && !m.out)) delete state.cart[id];
+  // The owner's price and sold-out changes are loaded before the first draw (see the end of this file).
+  let menu = window.MENU.map((m) => ({ ...m, out: false }));
+  function applyChanges(changes) {
+    menu = window.MENU.map((m) => ({ ...m, price: changes[m.id]?.price || m.price, out: !!changes[m.id]?.out }));
+    for (const id of Object.keys(state.cart)) if (!menu.some((m) => m.id === id && !m.out)) delete state.cart[id];
+  }
 
   const t = () => TEXT[state.lang];
   const rupees = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
@@ -75,7 +78,7 @@
       else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
       else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
     }
-    for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
+    for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) el.append(kid);
     return el;
   }
 
@@ -149,7 +152,7 @@
         h('p', { class: 'footLinks' },
           h('a', { href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name.en} Ayodhya`)}`, target: '_blank', rel: 'noopener' }, t().map),
           h('a', { href: `https://wa.me/${shop.whatsapp}`, target: '_blank', rel: 'noopener' }, t().chat),
-          h('a', { href: `owner.html?shop=${shopId}` }, t().owner),
+          h('a', { href: `dashboard.html?shop=${shopId}` }, t().owner),
           Object.keys(window.PHOTOS || {}).length ? h('a', { href: 'credits.html' }, t().credits) : null))),
     ];
   }
@@ -191,7 +194,8 @@
       h('h2', { class: 'sign' }, t().order), summary(list, total()), form);
   }
 
-  function submit(event) {
+  let sending = false;
+  async function submit(event) {
     event.preventDefault();
     const value = (id) => document.getElementById(id).value.trim();
     const errors = {
@@ -203,6 +207,7 @@
     for (const [id, text] of Object.entries(errors)) document.getElementById(`${id}-err`).textContent = text;
     const first = Object.keys(errors).find((id) => errors[id]);
     if (first) { document.getElementById(first).focus(); return; }
+    if (sending) return;
     const sum = total();
     const order = {
       id: `${shopId[0].toUpperCase()}${String(Date.now()).slice(-5)}`, at: Date.now(), lang: state.lang,
@@ -210,9 +215,14 @@
       address: state.how === 'delivery' ? value('address') : '', note: value('note'),
       items: chosen().map((m) => ({ id: m.id, units: state.cart[m.id], price: m.price })), total: sum, advance: advanceFor(sum),
     };
-    if (!store.set('orders', [...store.get('orders', []), order])) { document.getElementById('form-err').textContent = t().saveError; return; }
+    sending = true;
+    window.open(waLink(order), '_blank', 'noopener'); // opened first: only a direct tap is allowed to open a new tab
+    try { await window.db.addOrder(shopId, order); } catch (error) {
+      console.warn('Order not saved', error);
+      document.getElementById('form-err').textContent = t().saveError;
+      return;
+    } finally { sending = false; }
     state.order = order;
-    window.open(waLink(order), '_blank', 'noopener'); // the tap on the button allows this to open
     state.how = 'pickup';
     for (const id of Object.keys(draft)) if (id !== 'name' && id !== 'phone') delete draft[id];
     state.cart = {};
@@ -274,5 +284,8 @@
     if (keepScroll) window.scrollTo(0, y);
   }
 
-  render();
+  // Wait for the shop's latest prices, but never more than 3 seconds, then draw the page.
+  Promise.race([window.db.getMenuChanges(shopId), new Promise((ok) => setTimeout(() => ok({}), 3000))])
+    .then(applyChanges, (error) => console.warn('Using the standard menu', error))
+    .then(() => render());
 })();

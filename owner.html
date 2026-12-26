@@ -2,70 +2,8 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>दुकानदार का पेज</title>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<script>location.replace('dashboard.html' + location.search);</script>
 </head>
-<body>
-<p class="demo">नमूना: यहाँ के बदलाव सिर्फ़ इसी फ़ोन में सेव होते हैं। असली वेबसाइट में ये सब ग्राहकों को दिखेंगे।</p>
-<div class="page" id="owner"></div>
-<script src="shops.js"></script>
-<script>
-(function () {
-  const params = new URLSearchParams(location.search);
-  const shopId = window.SHOPS[params.get('shop')] ? params.get('shop') : 'madhur';
-  const shop = window.SHOPS[shopId];
-  document.documentElement.style.setProperty('--main', shop.theme.main);
-  document.documentElement.style.setProperty('--deep', shop.theme.deep);
-  const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(`mithai.${shopId}.${key}`)) ?? fallback; } catch { return fallback; } };
-  const changes = read('menu', {});
-  const save = () => {
-    try { localStorage.setItem(`mithai.${shopId}.menu`, JSON.stringify(changes)); status.textContent = 'सेव हो गया।'; }
-    catch { status.textContent = 'सेव नहीं हुआ। फिर कोशिश करें।'; }
-  };
-  const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props || {}); e.append(...kids); return e; };
-  const rupees = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
-  const root = document.getElementById('owner');
-  const status = el('p', { className: 'err', id: 'status' });
-  status.setAttribute('role', 'status');
-
-  const orders = read('orders', []).slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-  const names = Object.fromEntries(window.MENU.map((m) => [m.id, m]));
-  const amount = (m, units) => (m.unit !== 'kg' ? `${units} ${m.unit === 'box' ? 'डिब्बा' : 'पीस'}` : units * 250 < 1000 ? `${units * 250} ग्राम` : `${units / 4} किलो`);
-  const orderCards = orders.length ? orders.map((o) => {
-    const [y, m, d] = o.date.split('-');
-    return el('div', { className: 'card', style: 'margin-bottom:10px' },
-      el('div', { className: 'line total' }, el('span', null, `${d}-${m}-${y}, ${o.time}`), el('span', null, rupees(o.total))),
-      el('div', { className: 'line' }, el('span', null, `${o.name}, ${o.phone}`, el('small', null, o.how === 'delivery' ? `डिलीवरी: ${o.address}` : 'दुकान से लेंगे')), el('b', null, o.id)),
-      ...o.items.filter((i) => names[i.id]).map((i) => el('div', { className: 'line' }, el('span', null, names[i.id].hi), el('span', null, amount(names[i.id], i.units)))),
-      ...(o.note ? [el('div', { className: 'line' }, el('span', null, `नोट: ${o.note}`))] : []));
-  }) : [el('p', { className: 'note' }, 'अभी कोई बुकिंग नहीं है।')];
-
-  const rows = window.MENU.map((m) => {
-    const price = el('input', { type: 'number', min: 1, max: 99999, value: changes[m.id]?.price || m.price });
-    price.setAttribute('aria-label', `${m.hi} का दाम`);
-    price.addEventListener('change', () => {
-      const n = Math.round(Number(price.value));
-      if (!(n >= 1 && n <= 99999)) { price.value = changes[m.id]?.price || m.price; status.textContent = 'दाम 1 से 99,999 के बीच लिखें।'; return; }
-      changes[m.id] = { ...changes[m.id], price: n }; save();
-    });
-    const out = el('button', { type: 'button', className: 'small' }, 'आज खत्म');
-    out.setAttribute('aria-pressed', String(!!changes[m.id]?.out));
-    out.setAttribute('aria-label', `${m.hi}: आज खत्म`);
-    out.addEventListener('click', () => {
-      changes[m.id] = { ...changes[m.id], out: !changes[m.id]?.out };
-      out.setAttribute('aria-pressed', String(changes[m.id].out)); save();
-    });
-    return el('tr', null, el('td', null, m.hi), el('td', null, price), el('td', null, out));
-  });
-
-  root.append(
-    el('a', { className: 'back', href: `index.html?shop=${shopId}`, style: 'display:inline-flex;align-items:center;text-decoration:none' }, '‹ वेबसाइट पर वापस'),
-    el('h2', { className: 'sign' }, `${shop.name.hi}: बुकिंग`), ...orderCards,
-    el('h2', { className: 'sign' }, 'दाम और स्टॉक'), status,
-    el('table', null, el('tbody', null, ...rows)));
-})();
-</script>
-</body>
+<body><a href="dashboard.html">दुकानदार का पेज</a></body>
 </html>
