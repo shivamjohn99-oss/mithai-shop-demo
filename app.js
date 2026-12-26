@@ -15,16 +15,18 @@
       start: 'मिठाई चुनें', points: ['रोज़ ताज़ा बनती है', 'शादी और थोक ऑर्डर', 'घर तक डिलीवरी'],
       menu: 'आज की मिठाइयाँ', perKg: 'किलो', perPiece: 'पीस', perBox: 'डिब्बा', add: 'जोड़ें', out: 'आज खत्म',
       less: 'कम करें', more: 'बढ़ाएँ', gram: 'ग्राम', kg: 'किलो', piece: 'पीस', box: 'डिब्बा',
-      items: (n) => `${n} चीज़ें`, book: 'बुकिंग करें', back: 'वापस', yourBox: 'आपका डिब्बा', total: 'कुल',
+      items: (n) => `${n} चीज़ें`, book: 'ऑर्डर करें', back: 'वापस', yourBox: 'आपका डिब्बा', order: 'ऑर्डर करें', emptyBox: 'डिब्बा अभी खाली है। ऊपर से मिठाई चुनें।', remove: 'हटाएँ', total: 'कुल',
       details: 'आपकी जानकारी', name: 'आपका नाम', phone: 'मोबाइल नंबर', date: 'किस तारीख को चाहिए', time: 'किस समय',
       slots: ['सुबह 9 से 12', 'दोपहर 12 से 4', 'शाम 4 से 8'], how: 'कैसे लेंगे', pickup: 'दुकान से लेंगे', delivery: 'घर पर मँगाएँगे',
       address: 'पूरा पता', note: 'कुछ कहना है? (ज़रूरी नहीं)', notePlace: 'जैसे: डिब्बों पर नाम लिखना है',
-      confirm: 'बुकिंग पक्की करें', needName: 'अपना नाम लिखें।', needPhone: '10 अंकों का मोबाइल नंबर लिखें।',
-      needDate: 'आज या आगे की तारीख चुनें।', needAddress: 'डिलीवरी के लिए पता लिखें।', saveError: 'बुकिंग सेव नहीं हुई। फिर कोशिश करें।',
-      done: 'बुकिंग तैयार है', doneInfo: 'अब नीचे का बटन दबाकर यह बुकिंग दुकान को व्हाट्सऐप पर भेजें। दुकान से जवाब आने पर बुकिंग पक्की होगी।',
-      send: 'व्हाट्सऐप पर दुकान को भेजें', advance: 'एडवांस', payUpi: (a) => `UPI से ₹${a} एडवांस दें`,
-      upiDemo: 'असली वेबसाइट में यहाँ दुकान का UPI बटन रहेगा।', payShop: 'भुगतान दुकान पर करें।', again: 'नई बुकिंग करें',
-      bookingNo: 'बुकिंग नंबर', msgTitle: 'नई बुकिंग', hours: 'समय', map: 'नक्शे पर देखें', owner: 'दुकानदार का पेज',
+      confirm: 'ऑर्डर भेजें', needName: 'अपना नाम लिखें।', needPhone: '10 अंकों का मोबाइल नंबर लिखें।',
+      needDate: 'आज या आगे की तारीख चुनें।', needAddress: 'डिलीवरी के लिए पता लिखें।', saveError: 'ऑर्डर नहीं गया। फिर कोशिश करें।',
+      done: 'ऑर्डर मिल गया', doneInfo: 'धन्यवाद। जल्दी जवाब के लिए यह ऑर्डर दुकान को व्हाट्सऐप पर भी भेज दें।',
+      send: 'व्हाट्सऐप पर दुकान को भेजें', msgTitle: 'नया ऑर्डर', noteWord: 'नोट', chat: 'व्हाट्सऐप पर पूछें',
+      doneDemo: 'नमूना: असली वेबसाइट में यह ऑर्डर तुरंत दुकानदार के फ़ोन पर दिखता है।',
+      advance: 'एडवांस', payUpi: (a) => `UPI से ₹${a} एडवांस दें`,
+      upiDemo: 'असली वेबसाइट में यहाँ दुकान का UPI बटन रहेगा।', payShop: 'भुगतान दुकान पर करें।', again: 'और मिठाई मँगाएँ',
+      bookingNo: 'ऑर्डर नंबर', hours: 'समय', map: 'नक्शे पर देखें', ayodhya: 'दर्शन के बाद, प्रसाद का डिब्बा यहीं से।', ayodhyaSub: 'श्री राम की नगरी अयोध्या में, पीढ़ियों से वही स्वाद।', owner: 'दुकानदार का पेज', credits: 'तस्वीरों का श्रेय',
     },
     en: {
       demo: 'This is a sample website. Names, prices and sweets are examples.',
@@ -33,16 +35,18 @@
       start: 'Choose sweets', points: ['Made fresh every day', 'Wedding and bulk orders', 'Home delivery'],
       menu: 'Today\u2019s sweets', perKg: 'kg', perPiece: 'piece', perBox: 'box', add: 'Add', out: 'Sold out today',
       less: 'Less', more: 'More', gram: 'g', kg: 'kg', piece: 'pc', box: 'box',
-      items: (n) => `${n} ${n === 1 ? 'item' : 'items'}`, book: 'Book now', back: 'Back', yourBox: 'Your box', total: 'Total',
+      items: (n) => `${n} ${n === 1 ? 'item' : 'items'}`, book: 'Order now', back: 'Back', yourBox: 'Your box', order: 'Place your order', emptyBox: 'Your box is empty. Choose sweets above.', remove: 'Remove', total: 'Total',
       details: 'Your details', name: 'Your name', phone: 'Mobile number', date: 'Date you need it', time: 'Time',
       slots: ['Morning 9 to 12', 'Afternoon 12 to 4', 'Evening 4 to 8'], how: 'How will you get it', pickup: 'Collect from shop', delivery: 'Deliver to home',
       address: 'Full address', note: 'Anything to add? (optional)', notePlace: 'Example: write names on the boxes',
-      confirm: 'Confirm booking', needName: 'Enter your name.', needPhone: 'Enter a 10-digit mobile number.',
-      needDate: 'Choose today or a later date.', needAddress: 'Enter an address for delivery.', saveError: 'The booking was not saved. Try again.',
-      done: 'Booking is ready', doneInfo: 'Now press the button below to send this booking to the shop on WhatsApp. It is confirmed when the shop replies.',
-      send: 'Send to shop on WhatsApp', advance: 'Advance', payUpi: (a) => `Pay ₹${a} advance by UPI`,
-      upiDemo: 'The real website will have the shop\u2019s UPI button here.', payShop: 'Pay at the shop.', again: 'Make a new booking',
-      bookingNo: 'Booking number', msgTitle: 'New booking', hours: 'Hours', map: 'See on map', owner: 'Shop owner\u2019s page',
+      confirm: 'Place order', needName: 'Enter your name.', needPhone: 'Enter a 10-digit mobile number.',
+      needDate: 'Choose today or a later date.', needAddress: 'Enter an address for delivery.', saveError: 'The order did not go through. Try again.',
+      done: 'Order received', doneInfo: 'Thank you. For a quick reply, also send this order to the shop on WhatsApp.',
+      send: 'Send to shop on WhatsApp', msgTitle: 'New order', noteWord: 'Note', chat: 'Ask on WhatsApp',
+      doneDemo: 'Sample: on the real website this order shows on the shop owner\u2019s phone at once.',
+      advance: 'Advance', payUpi: (a) => `Pay ₹${a} advance by UPI`,
+      upiDemo: 'The real website will have the shop\u2019s UPI button here.', payShop: 'Pay at the shop.', again: 'Order more sweets',
+      bookingNo: 'Order number', hours: 'Hours', map: 'See on map', ayodhya: 'After darshan, take your prasad box from here.', ayodhyaSub: 'In Ayodhya, the city of Shri Ram, the same taste for generations.', owner: 'Shop owner\u2019s page', credits: 'Photo credits',
     },
   };
 
@@ -80,6 +84,7 @@
     store.set('cart', state.cart);
     const row = document.getElementById(`item-${m.id}`);
     if (row) row.replaceWith(itemRow(m));
+    document.getElementById('order')?.replaceWith(orderSection());
     renderBar();
   }
 
@@ -88,7 +93,7 @@
     const name = m[state.lang];
     const unitWord = { kg: t().perKg, piece: t().perPiece, box: t().perBox }[m.unit];
     return h('li', { id: `item-${m.id}`, class: `item${units ? ' in' : ''}${m.out ? ' gone' : ''}` },
-      h('div', { class: 'cup', html: window.art(m.id) }),
+      h('div', { class: 'cup', html: window.picture(m.id) }),
       h('div', { class: 'info' },
         h('h3', null, name),
         h('p', { class: 'price' }, h('b', null, rupees(m.price)), ` / ${unitWord}`),
@@ -106,8 +111,8 @@
     const list = chosen();
     if (state.view !== 'home' || !list.length) return;
     document.body.append(h('div', { class: 'bar' },
-      h('button', { type: 'button', id: 'book', onclick: () => go('booking') },
-        h('span', { class: 'mini', html: list.slice(0, 4).map((m) => window.art(m.id)).join('') }),
+      h('button', { type: 'button', id: 'book', onclick: () => document.getElementById('order').scrollIntoView() },
+        h('span', { class: 'mini', html: list.slice(0, 3).map((m) => window.picture(m.id)).join('') }),
         h('span', { class: 'sum' }, `${t().items(list.length)}, ${rupees(total())}`),
         h('span', { class: 'go' }, t().book))));
   }
@@ -124,7 +129,7 @@
             h('a', { class: 'cta', href: '#menu' }, t().start),
             h('ul', { class: 'points' }, t().points.map((p) => h('li', null, p)))),
           h('div', { class: 'dibba', 'aria-hidden': 'true' },
-            h('div', { class: 'tray' }, heroIds.map((id) => h('div', { class: 'cell', html: window.art(id) })))))),
+            h('div', { class: 'tray' }, heroIds.map((id) => h('div', { class: 'cell', html: window.picture(id) })))))),
       h('main', { id: 'menu' },
         h('div', { class: 'wrap' },
           h('h2', { class: 'sign' }, t().menu)),
@@ -133,13 +138,19 @@
         cats.map((c) => h('section', { class: 'wrap shelf' },
           h('h3', { class: 'shelfName' }, c[state.lang]),
           h('ul', { class: 'grid' }, menu.filter((m) => m.cat === c.id).map(itemRow))))),
+      (window.PHOTOS || {}).mandir ? h('section', { class: 'ayodhya' },
+        h('img', { src: 'photos/mandir.jpg', alt: '', loading: 'lazy' }),
+        h('div', { class: 'wrap' }, h('h2', null, t().ayodhya), h('p', null, t().ayodhyaSub))) : null,
+      orderSection(),
       h('footer', null, h('div', { class: 'wrap' },
         h('p', { class: 'footName' }, shop.name[state.lang]),
         h('p', null, shop.area[state.lang]),
         h('p', null, `${t().hours}: ${shop.hours[state.lang]}`),
         h('p', { class: 'footLinks' },
           h('a', { href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name.en} Ayodhya`)}`, target: '_blank', rel: 'noopener' }, t().map),
-          h('a', { href: `owner.html?shop=${shopId}` }, t().owner)))),
+          h('a', { href: `https://wa.me/${shop.whatsapp}`, target: '_blank', rel: 'noopener' }, t().chat),
+          h('a', { href: `owner.html?shop=${shopId}` }, t().owner),
+          Object.keys(window.PHOTOS || {}).length ? h('a', { href: 'credits.html' }, t().credits) : null))),
     ];
   }
 
@@ -151,14 +162,19 @@
       h('div', { class: 'line total' }, h('span', null, t().total), h('span', { id: 'total' }, rupees(sum))));
   }
 
-  function booking() {
+  const draft = {}; // what the customer has typed, kept while the page redraws
+  function orderSection() {
+    const list = chosen();
+    if (!list.length) return h('section', { id: 'order', class: 'page' }, h('h2', { class: 'sign' }, t().order), h('p', { class: 'note', id: 'empty-box' }, t().emptyBox));
+    const keep = (id) => ({ id, oninput: (e) => { draft[id] = e.target.value; } });
     const field = (id, label, input) => [h('label', { for: id }, label), input, h('p', { class: 'err', id: `${id}-err`, role: 'alert' })];
+    const input = (id, props) => { const el = h(props.tag || 'input', { ...props, tag: null, ...keep(id), value: null }); el.value = draft[id] ?? props.value ?? ''; return el; };
     const form = h('form', { novalidate: true, onsubmit: submit },
-      field('name', t().name, h('input', { id: 'name', autocomplete: 'name', maxlength: 40 })),
-      field('phone', t().phone, h('input', { id: 'phone', inputmode: 'numeric', autocomplete: 'tel-national', maxlength: 10 })),
-      field('date', t().date, h('input', { id: 'date', type: 'date', min: today(), value: today() })),
+      field('name', t().name, input('name', { autocomplete: 'name', maxlength: 40 })),
+      field('phone', t().phone, input('phone', { inputmode: 'numeric', autocomplete: 'tel-national', maxlength: 10 })),
+      field('date', t().date, input('date', { type: 'date', min: today(), value: draft.date ?? today() })),
       h('label', { for: 'time' }, t().time),
-      h('select', { id: 'time' }, t().slots.map((slot) => h('option', null, slot))),
+      (() => { const el = h('select', { id: 'time', onchange: (e) => { draft.time = e.target.selectedIndex; } }, t().slots.map((slot) => h('option', null, slot))); el.selectedIndex = draft.time || 0; return el; })(),
       h('label', { id: 'how-label' }, t().how),
       h('div', { class: 'choice', role: 'group', 'aria-labelledby': 'how-label' }, ['pickup', 'delivery'].map((how) =>
         h('button', { type: 'button', id: how, 'aria-pressed': String(state.how === how), onclick: () => {
@@ -166,15 +182,13 @@
           for (const x of ['pickup', 'delivery']) document.getElementById(x).setAttribute('aria-pressed', String(x === how));
           document.getElementById('address-box').hidden = how !== 'delivery';
         } }, t()[how]))),
-      h('div', { id: 'address-box', hidden: state.how !== 'delivery' }, field('address', t().address, h('textarea', { id: 'address', maxlength: 160, autocomplete: 'street-address' }))),
+      h('div', { id: 'address-box', hidden: state.how !== 'delivery' }, field('address', t().address, input('address', { tag: 'textarea', maxlength: 160, autocomplete: 'street-address' }))),
       h('label', { for: 'note' }, t().note),
-      h('textarea', { id: 'note', maxlength: 160, placeholder: t().notePlace }),
+      input('note', { tag: 'textarea', maxlength: 160, placeholder: t().notePlace }),
       h('p', { class: 'err', id: 'form-err', role: 'alert' }),
-      h('button', { class: 'primary', id: 'confirm' }, t().confirm));
-    return h('div', { class: 'page' },
-      h('button', { type: 'button', class: 'back', onclick: () => go('home') }, `‹ ${t().back}`),
-      h('h2', { class: 'sign' }, t().yourBox), summary(chosen(), total()),
-      h('h2', { class: 'sign' }, t().details), form);
+      h('button', { class: 'primary', id: 'confirm' }, `${t().confirm}  ${rupees(total())}`));
+    return h('section', { id: 'order', class: 'page' },
+      h('h2', { class: 'sign' }, t().order), summary(list, total()), form);
   }
 
   function submit(event) {
@@ -198,6 +212,8 @@
     };
     if (!store.set('orders', [...store.get('orders', []), order])) { document.getElementById('form-err').textContent = t().saveError; return; }
     state.order = order;
+    state.how = 'pickup';
+    for (const id of Object.keys(draft)) if (id !== 'name' && id !== 'phone') delete draft[id];
     state.cart = {};
     store.set('cart', {});
     go('done');
@@ -207,25 +223,25 @@
     const [y, m, d] = order.date.split('-');
     return [
       `*${t().msgTitle}: ${shop.name[state.lang]}*`, `${t().bookingNo}: ${order.id}`, '',
-      ...list.map((m) => `• ${m[state.lang]}: ${amount(m, m.units)} = ${rupees(linePrice(m, m.units))}`),
+      ...list.map((item) => `• ${item[state.lang]}: ${amount(item, item.units)} = ${rupees(linePrice(item, item.units))}`),
       `*${t().total}: ${rupees(order.total)}*`, order.advance ? `${t().advance}: ${rupees(order.advance)}` : '', '',
       `${t().name}: ${order.name}`, `${t().phone}: ${order.phone}`, `${t().date}: ${d}-${m}-${y}, ${order.time}`,
-      `${t().how}: ${t()[order.how]}`, order.address ? `${t().address}: ${order.address}` : '', order.note ? `${t().note.split('?')[0]}: ${order.note}` : '',
+      `${t().how}: ${t()[order.how]}`, order.address ? `${t().address}: ${order.address}` : '', order.note ? `${t().noteWord}: ${order.note}` : '',
     ].filter((line, i, all) => line !== '' || all[i - 1] !== '').join('\n').trim();
   }
 
   function done() {
     const order = state.order;
     const list = order.items.map((item) => ({ ...menu.find((m) => m.id === item.id), price: item.price, units: item.units }));
-    const text = message(order, list);
     const upi = shop.upi && order.advance
       ? `upi://pay?pa=${encodeURIComponent(shop.upi)}&pn=${encodeURIComponent(shop.name.en)}&am=${order.advance}&cu=INR&tn=${encodeURIComponent(order.id)}` : '';
     return h('div', { class: 'page' },
       h('div', { class: 'done' }, h('div', { class: 'tick' }, '✓'), h('h2', { class: 'sign' }, t().done),
         h('p', { class: 'num' }, `${t().bookingNo}: `, h('b', { id: 'order-id' }, order.id))),
       summary(list, order.total),
-      h('p', { class: 'note' }, t().doneInfo),
-      h('a', { class: 'primary wa', id: 'whatsapp', href: `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(text)}`, target: '_blank', rel: 'noopener' }, t().send),
+      h('p', { class: 'note', id: 'done-info' }, t().doneInfo),
+      h('a', { class: 'primary wa', id: 'whatsapp', href: `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(message(order, list))}`, target: '_blank', rel: 'noopener' }, t().send),
+      h('p', { class: 'note' }, t().doneDemo),
       order.advance ? (upi ? h('a', { class: 'primary upi', href: upi }, t().payUpi(order.advance))
         : h('p', { class: 'note', id: 'advance' }, `${t().advance}: ${rupees(order.advance)}. ${t().upiDemo}`))
         : h('p', { class: 'note' }, t().payShop),
@@ -247,8 +263,8 @@
       h('header', { class: 'top' }, h('div', { class: 'wrap' },
         h('div', { class: 'brand' }, h('h1', null, shop.name[state.lang]), h('p', null, shop.tagline[state.lang])),
         h('button', { type: 'button', class: 'lang', id: 'lang', onclick: () => { state.lang = state.lang === 'hi' ? 'en' : 'hi'; store.set('lang', state.lang); render(true); } }, t().other))),
-      ...(state.view === 'booking' && chosen().length ? [booking()] : state.view === 'done' && state.order ? [done()] : home()));
-    if (!(state.view === 'booking' && chosen().length) && !(state.view === 'done' && state.order)) state.view = 'home';
+      ...(state.view === 'done' && state.order ? [done()] : home()));
+    if (!(state.view === 'done' && state.order)) state.view = 'home';
     renderBar();
     if (keepScroll) window.scrollTo(0, y);
   }

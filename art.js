@@ -69,6 +69,8 @@
     box1: ['box', '#6B0A2C', { side: '#4A061E' }],
     prasad: ['box', '#F28C1B', { side: '#C96B0C' }],
   };
+  // A real photograph is used when photos.js lists one for the sweet; otherwise the drawing.
+  window.picture = (id) => ((window.PHOTOS || {})[id] ? `<img src="photos/${id}.jpg" alt="" width="320" height="320" decoding="async">` : window.art(id));
   window.art = (id) => {
     const [shape, color, options] = ART[id] || ART.besan;
     return `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">${shapes[shape](color, options)}</svg>`;

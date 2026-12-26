@@ -6,7 +6,7 @@ window.SHOPS = {
     tagline: { hi: 'शुद्ध देसी घी की मिठाइयाँ', en: 'Sweets made in pure desi ghee' },
     area: { hi: 'अयोध्या, उत्तर प्रदेश', en: 'Ayodhya, Uttar Pradesh' },
     hours: { hi: 'रोज़ सुबह 8 से रात 10 बजे', en: 'Every day, 8 am to 10 pm' },
-    whatsapp: '', // shop's number with country code, e.g. 919876543210. Empty: customer picks the chat.
+    whatsapp: '', // shop's number with country code, e.g. 919876543210. Empty: the customer picks the chat.
     upi: '', // e.g. madhursweets@upi
     theme: { main: '#B5124E', deep: '#6B0A2C' },
   },
@@ -15,7 +15,7 @@ window.SHOPS = {
     tagline: { hi: 'हर त्योहार की मिठास', en: 'The sweetness of every festival' },
     area: { hi: 'अयोध्या, उत्तर प्रदेश', en: 'Ayodhya, Uttar Pradesh' },
     hours: { hi: 'रोज़ सुबह 7 से रात 10 बजे', en: 'Every day, 7 am to 10 pm' },
-    whatsapp: '',
+    whatsapp: '', // shop's number with country code, e.g. 919876543210. Empty: the customer picks the chat.
     upi: '',
     theme: { main: '#0E6B62', deep: '#07403B' },
   },
