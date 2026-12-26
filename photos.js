@@ -1,2 +1,2 @@
-// Filled in when real photographs are added. Each entry also appears on credits.html.
-window.PHOTOS = {};
+// Real photographs used on the site. Each one is credited on credits.html, as its licence requires.
+window.PHOTOS = { "peda": true, "kalakand": true, "barfi": true, "rabdi": true, "besan": true, "motichoor": true, "jalebi": true, "gulab": true, "soan": true, "kaju": true, "anjeer": true, "rasgulla": true, "rasmalai": true, "chamcham": true, "samosa": true, "kachori": true, "mixture": true, "box500": true, "box1": true, "prasad": true, "mandir": true };

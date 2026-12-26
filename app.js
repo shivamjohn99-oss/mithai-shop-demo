@@ -19,10 +19,10 @@
       details: 'आपकी जानकारी', name: 'आपका नाम', phone: 'मोबाइल नंबर', date: 'किस तारीख को चाहिए', time: 'किस समय',
       slots: ['सुबह 9 से 12', 'दोपहर 12 से 4', 'शाम 4 से 8'], how: 'कैसे लेंगे', pickup: 'दुकान से लेंगे', delivery: 'घर पर मँगाएँगे',
       address: 'पूरा पता', note: 'कुछ कहना है? (ज़रूरी नहीं)', notePlace: 'जैसे: डिब्बों पर नाम लिखना है',
-      confirm: 'ऑर्डर भेजें', needName: 'अपना नाम लिखें।', needPhone: '10 अंकों का मोबाइल नंबर लिखें।',
+      confirm: 'व्हाट्सऐप पर ऑर्डर करें', waShort: 'व्हाट्सऐप', needName: 'अपना नाम लिखें।', needPhone: '10 अंकों का मोबाइल नंबर लिखें।',
       needDate: 'आज या आगे की तारीख चुनें।', needAddress: 'डिलीवरी के लिए पता लिखें।', saveError: 'ऑर्डर नहीं गया। फिर कोशिश करें।',
-      done: 'ऑर्डर मिल गया', doneInfo: 'धन्यवाद। जल्दी जवाब के लिए यह ऑर्डर दुकान को व्हाट्सऐप पर भी भेज दें।',
-      send: 'व्हाट्सऐप पर दुकान को भेजें', msgTitle: 'नया ऑर्डर', noteWord: 'नोट', chat: 'व्हाट्सऐप पर पूछें',
+      done: 'ऑर्डर मिल गया', doneInfo: 'धन्यवाद। व्हाट्सऐप खुल गया होगा, वहाँ "भेजें" दबाएँ। अगर नहीं खुला तो नीचे का हरा बटन दबाएँ।',
+      send: 'व्हाट्सऐप फिर से खोलें', msgTitle: 'नया ऑर्डर', noteWord: 'नोट', chat: 'व्हाट्सऐप पर पूछें',
       doneDemo: 'नमूना: असली वेबसाइट में यह ऑर्डर तुरंत दुकानदार के फ़ोन पर दिखता है।',
       advance: 'एडवांस', payUpi: (a) => `UPI से ₹${a} एडवांस दें`,
       upiDemo: 'असली वेबसाइट में यहाँ दुकान का UPI बटन रहेगा।', payShop: 'भुगतान दुकान पर करें।', again: 'और मिठाई मँगाएँ',
@@ -39,10 +39,10 @@
       details: 'Your details', name: 'Your name', phone: 'Mobile number', date: 'Date you need it', time: 'Time',
       slots: ['Morning 9 to 12', 'Afternoon 12 to 4', 'Evening 4 to 8'], how: 'How will you get it', pickup: 'Collect from shop', delivery: 'Deliver to home',
       address: 'Full address', note: 'Anything to add? (optional)', notePlace: 'Example: write names on the boxes',
-      confirm: 'Place order', needName: 'Enter your name.', needPhone: 'Enter a 10-digit mobile number.',
+      confirm: 'Order on WhatsApp', waShort: 'WhatsApp', needName: 'Enter your name.', needPhone: 'Enter a 10-digit mobile number.',
       needDate: 'Choose today or a later date.', needAddress: 'Enter an address for delivery.', saveError: 'The order did not go through. Try again.',
-      done: 'Order received', doneInfo: 'Thank you. For a quick reply, also send this order to the shop on WhatsApp.',
-      send: 'Send to shop on WhatsApp', msgTitle: 'New order', noteWord: 'Note', chat: 'Ask on WhatsApp',
+      done: 'Order received', doneInfo: 'Thank you. WhatsApp should have opened; press Send there. If it did not open, press the green button below.',
+      send: 'Open WhatsApp again', msgTitle: 'New order', noteWord: 'Note', chat: 'Ask on WhatsApp',
       doneDemo: 'Sample: on the real website this order shows on the shop owner\u2019s phone at once.',
       advance: 'Advance', payUpi: (a) => `Pay ₹${a} advance by UPI`,
       upiDemo: 'The real website will have the shop\u2019s UPI button here.', payShop: 'Pay at the shop.', again: 'Order more sweets',
@@ -118,7 +118,7 @@
   }
 
   function home() {
-    const heroIds = ['kaju', 'besan', 'peda', 'jalebi', 'gulab', 'barfi', 'motichoor', 'pista', 'rasgulla', 'chamcham', 'anjeer', 'soan'];
+    const heroIds = ['kaju', 'besan', 'peda', 'jalebi', 'gulab', 'barfi', 'motichoor', 'kalakand', 'rasgulla', 'chamcham', 'anjeer', 'soan'];
     const cats = window.CATEGORIES.filter((c) => c.id !== 'all' && (state.cat === 'all' || state.cat === c.id));
     return [
       h('section', { class: 'hero' },
@@ -186,7 +186,7 @@
       h('label', { for: 'note' }, t().note),
       input('note', { tag: 'textarea', maxlength: 160, placeholder: t().notePlace }),
       h('p', { class: 'err', id: 'form-err', role: 'alert' }),
-      h('button', { class: 'primary', id: 'confirm' }, `${t().confirm}  ${rupees(total())}`));
+      h('button', { class: 'primary wa', id: 'confirm' }, `${t().confirm}  ${rupees(total())}`));
     return h('section', { id: 'order', class: 'page' },
       h('h2', { class: 'sign' }, t().order), summary(list, total()), form);
   }
@@ -212,6 +212,7 @@
     };
     if (!store.set('orders', [...store.get('orders', []), order])) { document.getElementById('form-err').textContent = t().saveError; return; }
     state.order = order;
+    window.open(waLink(order), '_blank', 'noopener'); // the tap on the button allows this to open
     state.how = 'pickup';
     for (const id of Object.keys(draft)) if (id !== 'name' && id !== 'phone') delete draft[id];
     state.cart = {};
@@ -230,9 +231,12 @@
     ].filter((line, i, all) => line !== '' || all[i - 1] !== '').join('\n').trim();
   }
 
+  const orderItems = (order) => order.items.map((item) => ({ ...menu.find((m) => m.id === item.id), price: item.price, units: item.units }));
+  const waLink = (order) => `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(message(order, orderItems(order)))}`;
+
   function done() {
     const order = state.order;
-    const list = order.items.map((item) => ({ ...menu.find((m) => m.id === item.id), price: item.price, units: item.units }));
+    const list = orderItems(order);
     const upi = shop.upi && order.advance
       ? `upi://pay?pa=${encodeURIComponent(shop.upi)}&pn=${encodeURIComponent(shop.name.en)}&am=${order.advance}&cu=INR&tn=${encodeURIComponent(order.id)}` : '';
     return h('div', { class: 'page' },
@@ -240,7 +244,7 @@
         h('p', { class: 'num' }, `${t().bookingNo}: `, h('b', { id: 'order-id' }, order.id))),
       summary(list, order.total),
       h('p', { class: 'note', id: 'done-info' }, t().doneInfo),
-      h('a', { class: 'primary wa', id: 'whatsapp', href: `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(message(order, list))}`, target: '_blank', rel: 'noopener' }, t().send),
+      h('a', { class: 'primary wa', id: 'whatsapp', href: waLink(order), target: '_blank', rel: 'noopener' }, t().send),
       h('p', { class: 'note' }, t().doneDemo),
       order.advance ? (upi ? h('a', { class: 'primary upi', href: upi }, t().payUpi(order.advance))
         : h('p', { class: 'note', id: 'advance' }, `${t().advance}: ${rupees(order.advance)}. ${t().upiDemo}`))
@@ -262,6 +266,7 @@
       h('p', { class: 'demo' }, t().demo),
       h('header', { class: 'top' }, h('div', { class: 'wrap' },
         h('div', { class: 'brand' }, h('h1', null, shop.name[state.lang]), h('p', null, shop.tagline[state.lang])),
+        h('a', { class: 'lang waTop', href: `https://wa.me/${shop.whatsapp}`, target: '_blank', rel: 'noopener' }, t().waShort),
         h('button', { type: 'button', class: 'lang', id: 'lang', onclick: () => { state.lang = state.lang === 'hi' ? 'en' : 'hi'; store.set('lang', state.lang); render(true); } }, t().other))),
       ...(state.view === 'done' && state.order ? [done()] : home()));
     if (!(state.view === 'done' && state.order)) state.view = 'home';

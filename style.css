@@ -132,3 +132,8 @@ td input { min-height: 46px; width: 100px; }
 #order { scroll-margin-top: 8px; padding-top: 30px; }
 #order > .sign { font-size: 32px; margin-top: 0; }
 footer { margin-top: 0; }
+
+.waTop { display: inline-flex; align-items: center; text-decoration: none; background: #17804A; border-color: #17804A; color: #fff; }
+.top .wrap { gap: 8px; }
+.lang { padding: 0 12px; }
+@media (max-width: 380px) { .brand h1 { font-size: 24px; } .brand p { display: none; } }
